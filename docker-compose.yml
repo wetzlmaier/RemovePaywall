@@ -1,0 +1,15 @@
+services:
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: removepaywall-php
+    ports:
+      - "8090:80"
+    environment:
+      XDEBUG_MODE: ${XDEBUG_MODE:-debug}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - .:/var/www/html:ro
+    restart: unless-stopped

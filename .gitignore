@@ -1,0 +1,31 @@
+# Environment & local Docker overrides
+.env
+.env.*
+!.env.example
+docker-compose.override.yml
+compose.override.yaml
+
+# PHP / Composer / Xdebug / Logs
+/vendor/
+*.log
+xdebug.log
+cachegrind.out.*
+callgrind.out.*
+.phpunit.result.cache
+.php-cs-fixer.cache
+
+# IDE / Editor (keep shared launch, task, and extension configs)
+.vscode/*
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/tasks.json
+.idea/
+*.swp
+*.swo
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini

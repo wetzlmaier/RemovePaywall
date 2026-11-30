@@ -1,0 +1,31 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Listen for Xdebug (Docker)",
+      "type": "php",
+      "request": "launch",
+      "port": 9003,
+      "pathMappings": {
+        "/var/www/html": "${workspaceFolder}"
+      }
+    },
+    {
+      "name": "Browser starten (Test-Feed)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:8090/index.php?feed=https%3A%2F%2Fwww.diepresse.com%2Frss%2F",
+      "webRoot": "${workspaceFolder}"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Debuggen + Test-Feed öffnen",
+      "configurations": [
+        "Listen for Xdebug (Docker)",
+        "Browser starten (Test-Feed)"
+      ],
+      "stopAll": true
+    }
+  ]
+}
