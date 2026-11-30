@@ -309,9 +309,9 @@ function transformFeedWithDom(string $xml, string $feedUrl, string $charset): ?s
 
     $xpath = new DOMXPath($dom);
 
-    $itemLinks = $xpath->query('//*[local-name()="item"]/*[local-name()="link"]');
-    if ($itemLinks instanceof DOMNodeList) {
-        foreach ($itemLinks as $node) {
+    $itemUrlNodes = $xpath->query('//*[local-name()="item"]/*[local-name()="link" or local-name()="guid"]');
+    if ($itemUrlNodes instanceof DOMNodeList) {
+        foreach ($itemUrlNodes as $node) {
             if (!$node instanceof DOMElement) {
                 continue;
             }
@@ -373,9 +373,9 @@ function rewriteFeedWithRegex(string $xml, string $feedUrl): string
         '#<item\b[^>]*>.*?</item>#is',
         static function (array $itemMatch) use ($feedUrl): string {
             return (string) preg_replace_callback(
-                '#(<link(?:\s[^>]*)?(?<!/)>)(.*?)(</link>)#is',
+                '#(<(link|guid)(?:\s[^>]*)?(?<!/)>)(.*?)(</\2>)#is',
                 static function (array $linkMatch) use ($feedUrl): string {
-                    $inner = $linkMatch[2];
+                    $inner = $linkMatch[3];
                     if (preg_match('/^\s*<!\[CDATA\[(.*?)\]\]>\s*$/s', $inner, $cdataMatch) === 1) {
                         $rawUrl = trim($cdataMatch[1]);
                     } else {
@@ -389,7 +389,7 @@ function rewriteFeedWithRegex(string $xml, string $feedUrl): string
 
                     return $linkMatch[1]
                         . htmlspecialchars($rewrittenUrl, ENT_XML1 | ENT_COMPAT, 'UTF-8')
-                        . $linkMatch[3];
+                        . $linkMatch[4];
                 },
                 $itemMatch[0]
             );
